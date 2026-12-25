@@ -80,7 +80,7 @@ cd src-tauri && cargo test --lib
 
 ## Créditos
 
-- Basado en **Sony Headphones Client**, de ishaan, publicado con licencia MIT.
+- Basado en [ibatra/sony-headphones-client](https://github.com/ibatra/sony-headphones-client), de ishaan, publicado con licencia MIT.
 - [Gadgetbridge](https://codeberg.org/Freeyourgadget/Gadgetbridge): referencia del protocolo de los WF-1000XM3.
 - [mos9527/SonyHeadphonesClient](https://github.com/mos9527/SonyHeadphonesClient): referencia del protocolo en el proyecto original.
 
