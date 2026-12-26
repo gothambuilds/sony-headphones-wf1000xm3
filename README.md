@@ -1,91 +1,93 @@
 # Sony Headphones
 
-App de escritorio para controlar auriculares Sony por Bluetooth desde Windows, sin el celular. Está pensada y probada para los **WF-1000XM3**.
+Desktop app to control Sony headphones over Bluetooth from Windows, no phone needed. Designed for and tested with the **WF-1000XM3**.
 
 <p align="center">
-  <img src="docs/principal.png" alt="Pantalla principal: batería de cada auricular y del estuche, y control de ruido" width="32%">
-  <img src="docs/ecualizador.png" alt="Ecualizador de cinco bandas con Clear Bass" width="32%">
-  <img src="docs/ajustes.png" alt="Ajustes: conexión, avisos, inicio con Windows y atajo de teclado" width="32%">
+  <img src="docs/principal.png" alt="Main screen: battery level of each earbud and the case, and noise control" width="32%">
+  <img src="docs/ecualizador.png" alt="Five-band equalizer with Clear Bass" width="32%">
+  <img src="docs/ajustes.png" alt="Settings: connection, alerts, start with Windows and keyboard shortcut" width="32%">
 </p>
 
-## Qué hace
+> The app's interface is currently available in Spanish only.
 
-- **Batería** de cada auricular y del estuche, con aviso de Windows al llegar al 20 %.
-- **Control de ruido:** cancelación, sonido ambiente con nivel y prioridad de voces, reducción de viento o apagado.
-- **Ecualizador:** los modos de Sony y una curva manual de cinco bandas más Clear Bass.
-- **DSEE HX**, función táctil de cada lado, pausa al sacarte un auricular y apagado desde la PC.
-- **Reproductor:** pausa y cambia lo que esté sonando en Windows.
-- **Conexión directa** a los últimos auriculares usados, sin buscarlos cada vez.
-- **Junto al reloj:** nivel de batería y cambio rápido de modo.
-- **Opcional:** atajo de teclado global para cambiar el modo de ruido, inicio con Windows y seguir abierta en segundo plano.
+## Features
 
-Los controles muestran lo que informan los auriculares, y los cambios se confirman volviendo a leerlos.
+- **Battery level** of each earbud and the case, with a Windows notification at 20%.
+- **Noise control:** noise cancelling, ambient sound with adjustable level and voice focus, wind noise reduction, or off.
+- **Equalizer:** Sony's presets, plus a manual five-band curve with Clear Bass.
+- **DSEE HX**, touch controls for each side, pause when an earbud is removed, and power off from the PC.
+- **Player:** play, pause and skip whatever is playing on Windows.
+- **Direct connection** to the last headphones used, without searching every time.
+- **System tray:** battery level and quick noise mode switching.
+- **Optional:** global keyboard shortcut to switch noise modes, start with Windows, and keep running in the background.
 
-## Instalar
+The controls show what the earbuds report, and every change is confirmed by reading it back.
 
-1. Descargá el instalador de la carpeta [`instalador`](instalador) y ejecutalo. Si ya tenés una versión anterior, la reemplaza sola.
-2. Emparejá los auriculares en Windows, en **Configuración > Bluetooth y dispositivos**.
-3. Abrí la app y elegilos. La próxima vez se conecta sola.
+## Install
 
-El instalador no está firmado, así que Windows puede mostrar el aviso de SmartScreen. Si preferís, podés [compilarlo vos](#compilar).
+1. Download the installer from the [`instalador`](instalador) folder and run it. If an older version is installed, it is replaced automatically.
+2. Pair the headphones in Windows, under **Settings > Bluetooth & devices**.
+3. Open the app and select them. Next time it connects on its own.
 
-Los auriculares aceptan un solo programa de control a la vez: si no se conectan, cerrá la app de Sony del celular.
+The installer is not signed, so Windows may show a SmartScreen warning. If you prefer, you can [build it yourself](#build).
 
-## Compatibilidad
+The headphones accept only one control app at a time. If they don't connect, close the Sony app on your phone.
 
-| Modelo | Estado |
+## Compatibility
+
+| Model | Status |
 |---|---|
-| WF-1000XM3 | Probado con auriculares reales, en Windows 11 |
-| WF-1000XM4, WF-1000XM5 | Sin probar en esta versión |
-| WH-1000XM3, XM4, XM5, XM6 | Sin probar en esta versión |
+| WF-1000XM3 | Tested with real earbuds on Windows 11 |
+| WF-1000XM4, WF-1000XM5 | Not tested in this version |
+| WH-1000XM3, XM4, XM5, XM6 | Not tested in this version |
 
-La lectura de los ajustes, la curva manual, la reducción de viento, la función táctil, la pausa automática, el apagado y el atajo solo están disponibles en los WF-1000XM3.
+Reading the current settings, the manual curve, wind noise reduction, touch controls, automatic pause, power off and the keyboard shortcut are only available on the WF-1000XM3.
 
-El código para Linux viene del proyecto original y no se probó. En macOS la conexión Bluetooth no está implementada.
+The Linux code comes from the original project and has not been tested. On macOS, the Bluetooth connection is not implemented.
 
-## Compilar
+## Build
 
-Necesitás:
+You need:
 
 - [Bun](https://bun.sh)
 - [Rust](https://rustup.rs)
-- Visual Studio Build Tools, con **Desarrollo para el escritorio con C++**
+- Visual Studio Build Tools, with **Desktop development with C++**
 
 ```bash
 bun install
-bun run tauri dev                      # desarrollo
-bun run tauri build --bundles nsis     # instalador
+bun run tauri dev                      # development
+bun run tauri build --bundles nsis     # installer
 ```
 
-El instalador queda en `src-tauri/target/release/bundle/nsis`.
+The installer is created in `src-tauri/target/release/bundle/nsis`.
 
-Para las comprobaciones:
+To run the checks:
 
 ```bash
 bun run check
 cd src-tauri && cargo test --lib
 ```
 
-## Cómo está organizado
+## Project structure
 
-| Ruta | Contenido |
+| Path | Contents |
 |---|---|
-| `src/` | Interfaz (Svelte 5, TypeScript y Tailwind) |
-| `src-tauri/src/lib.rs` | Comandos, bandeja e inicio de la app (Tauri 2) |
-| `src-tauri/src/background.rs` | Conexión automática y avisos de batería |
-| `src-tauri/src/media.rs` | Reproductor de Windows |
-| `src-tauri/src/bluetooth/` | Conexión Bluetooth RFCOMM de cada sistema |
-| `src-tauri/src/protocol/` | Protocolo de Sony; los WF-1000XM3 están en `wf1000xm3.rs` |
-| `src-tauri/installer-hooks.nsh` | Actualización automática del instalador |
+| `src/` | User interface (Svelte 5, TypeScript and Tailwind) |
+| `src-tauri/src/lib.rs` | Commands, system tray and app startup (Tauri 2) |
+| `src-tauri/src/background.rs` | Automatic connection and battery alerts |
+| `src-tauri/src/media.rs` | Windows media player control |
+| `src-tauri/src/bluetooth/` | Bluetooth RFCOMM connection for each platform |
+| `src-tauri/src/protocol/` | Sony protocol; the WF-1000XM3 code is in `wf1000xm3.rs` |
+| `src-tauri/installer-hooks.nsh` | Automatic updates in the installer |
 
-## Créditos
+## Credits
 
-- Basado en [ibatra/sony-headphones-client](https://github.com/ibatra/sony-headphones-client), de ishaan, publicado con licencia MIT.
-- [Gadgetbridge](https://codeberg.org/Freeyourgadget/Gadgetbridge): referencia del protocolo de los WF-1000XM3.
-- [mos9527/SonyHeadphonesClient](https://github.com/mos9527/SonyHeadphonesClient): referencia del protocolo en el proyecto original.
+- Based on [ibatra/sony-headphones-client](https://github.com/ibatra/sony-headphones-client) by ishaan, released under the MIT license.
+- [Gadgetbridge](https://codeberg.org/Freeyourgadget/Gadgetbridge): protocol reference for the WF-1000XM3.
+- [mos9527/SonyHeadphonesClient](https://github.com/mos9527/SonyHeadphonesClient): protocol reference used by the original project.
 
-Proyecto no oficial, sin relación con Sony. Sony y los nombres de sus productos son marcas de sus dueños.
+Unofficial project, not affiliated with Sony. Sony and its product names are trademarks of their respective owners.
 
-## Licencia
+## License
 
 MIT
